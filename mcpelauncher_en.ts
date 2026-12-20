@@ -554,9 +554,9 @@ The free Minecraft (ChromeOS) Trial Mode can be enabled after sign in inside Set
         </message>
     <message>
             <location filename="qml/LoginScreen.qml" line="133" />
-            <source>This is an unofficial Linux launcher for the Minecraft Bedrock codebase.
+            <source>This is an unofficial Windows launcher for the Minecraft Bedrock codebase.
 This project is not affiliated with Minecraft, Mojang or Microsoft.</source>
-            <translation>This is an unofficial Linux launcher for the Minecraft Bedrock codebase.
+            <translation>This is an unofficial Windows launcher for the Minecraft Bedrock codebase.
 This project is not affiliated with Minecraft, Mojang or Microsoft.</translation>
         </message>
     </context>
@@ -1076,8 +1076,8 @@ This project is not affiliated with Minecraft, Mojang or Microsoft.</translation
         </message>
     <message>
             <location filename="qml/SettingsAboutSection.qml" line="69" />
-            <source>This project allows you to launch Minecraft: Bedrock Edition (as in the edition w/o the Edition suffix, previously known as Minecraft: Pocket Edition). The launcher supports Linux and OS X.&lt;br/&gt;&lt;br/&gt; © Copyright 2018-2024, MrARM &amp; contributors</source>
-            <translation>This project allows you to launch Minecraft: Bedrock Edition (as in the edition w/o the Edition suffix, previously known as Minecraft: Pocket Edition). The launcher supports Linux and OS X.&lt;br/&gt;&lt;br/&gt; © Copyright 2018-2024, MrARM &amp; contributors</translation>
+            <source>This project allows you to launch Minecraft: Bedrock Edition (as in the edition w/o the Edition suffix, previously known as Minecraft: Pocket Edition). The launcher supports Windows.&lt;br/&gt;&lt;br/&gt; © Copyright 2018-2024, MrARM &amp; contributors</source>
+            <translation>This project allows you to launch Minecraft: Bedrock Edition (as in the edition w/o the Edition suffix, previously known as Minecraft: Pocket Edition). The launcher supports Windows.&lt;br/&gt;&lt;br/&gt; © Copyright 2018-2024, MrARM &amp; contributors</translation>
         </message>
     <message>
             <location filename="qml/SettingsAboutSection.qml" line="80" />
@@ -1585,8 +1585,8 @@ This project is not affiliated with Minecraft, Mojang or Microsoft.</translation
         <name>main</name>
         <message>
             <location filename="qml/main.qml" line="13" />
-            <source>Linux Minecraft Launcher</source>
-            <translation>Linux Minecraft Launcher</translation>
+            <source>Windows Minecraft Launcher</source>
+            <translation>Windows Minecraft Launcher</translation>
         </message>
     <message>
             <location filename="qml/main.qml" line="114" />

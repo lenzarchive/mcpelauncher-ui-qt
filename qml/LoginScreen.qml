@@ -130,7 +130,7 @@ Item {
     }
 
     Text {
-        text: qsTr("This is an unofficial Linux launcher for the Minecraft Bedrock codebase.\nThis project is not affiliated with Minecraft, Mojang or Microsoft.")
+        text: qsTr("This is an unofficial Windows launcher for the Minecraft Bedrock codebase.\nThis project is not affiliated with Minecraft, Mojang or Microsoft.")
         color: "#fff"
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 10

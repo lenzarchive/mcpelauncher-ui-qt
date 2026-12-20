@@ -10,7 +10,7 @@ Window {
     visible: true
     width: 640
     height: 480
-    title: qsTr("Linux Minecraft Launcher")
+    title: qsTr("Windows Minecraft Launcher")
     color: "#333333"
     property bool hasUpdate: false
     property bool hasAskedForKey: false
