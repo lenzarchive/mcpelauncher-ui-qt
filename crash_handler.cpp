@@ -1,5 +1,13 @@
 #include "crash_handler.h"
 
+#ifdef _WIN32
+bool CrashHandler::hasCrashed = false;
+int CrashHandler::argc = 0;
+char** CrashHandler::argv = nullptr;
+void CrashHandler::handleSignal(int, void*) {}
+void CrashHandler::registerCrashHandler(int, char**) {}
+#else
+
 #include <cstdlib>
 #include <cstdio>
 #include <cstring>
@@ -116,3 +124,5 @@ void CrashHandler::registerCrashHandler(int argc, char**argv) {
     sigaction(SIGBUS, &act, 0);
     sigaction(SIGILL, &act, 0);
 }
+
+#endif
