@@ -2,9 +2,10 @@
 
 #include <QDir>
 #include <QStandardPaths>
+#include "launcherpaths.h"
 
 ProfileManager::ProfileManager(QObject *parent) : QObject(parent) {
-    m_baseDir = QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)).filePath("mcpelauncher/profiles");
+    m_baseDir = QDir(LauncherPaths::dataRoot()).filePath("profiles");
     QDir().mkpath(m_baseDir);
 
     m_defaultProfile = new ProfileInfo(this);

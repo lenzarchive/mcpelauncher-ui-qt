@@ -21,6 +21,8 @@
 
 #include <QTranslator>
 #include <QCommandLineParser>
+#include <QIcon>
+#include "launcherpaths.h"
 #include <QCommandLineOption>
 #include <curl/curl.h>
 #include <QObject>
@@ -63,8 +65,10 @@ int main(int argc, char *argv[])
     QCoreApplication::setOrganizationName("Minecraft Linux Launcher");
     QCoreApplication::setOrganizationDomain("mrarm.io");
     QCoreApplication::setApplicationName("Minecraft Linux Launcher UI");
+    LauncherPaths::setupConfig();
 
     LauncherApp app(argc, argv);
+    app.setWindowIcon(QIcon(":/Resources/windows-logo.png"));
     QTranslator translator;
     if (translator.load(QLocale(), QLatin1String("mcpelauncher"), QLatin1String("_"), QLatin1String(":/translations"))) {
         app.installTranslator(&translator);
@@ -145,7 +149,7 @@ int main(int argc, char *argv[])
     qmlRegisterType<DownloadDataWrapper>("io.mrarm.mcpelauncher", 1, 0, "DownloadDataWrapper");
     qmlRegisterType<StdioHelper>("io.mrarm.mcpelauncher", 1, 0, "StdioHelper");
     qmlRegisterType<UpdateManager>("io.mrarm.mcpelauncher", 1, 0, "UpdateManager");
-    QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)).mkpath("mcpelauncher/background_art");
+    QDir(LauncherPaths::dataRoot()).mkpath("background_art");
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("application", &app);

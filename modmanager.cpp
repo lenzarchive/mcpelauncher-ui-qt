@@ -6,6 +6,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QStandardPaths>
+#include "launcherpaths.h"
 #include <qnetworkaccessmanager.h>
 #include <qnetworkreply.h>
 #include <qjsonarray.h>
@@ -13,7 +14,7 @@
 ModManager::ModManager(QObject* parent)
     : QObject(parent)
 {
-    QString base = QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)).filePath("mcpelauncher/mods/");
+    QString base = QDir(LauncherPaths::dataRoot()).filePath("mods/");
     m_root = QDir(base);
     if (!m_root.exists())
         m_root.mkpath(".");

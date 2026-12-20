@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Qt.labs.platform as Platform
 import "Components"
 
 ColumnLayout {
@@ -76,6 +77,37 @@ ColumnLayout {
     MText {
         text: qsTr("Launcher")
         font.bold: true
+    }
+
+    MText {
+        text: qsTr("Game launcher path (mcpelauncher-client.exe or its folder)")
+    }
+
+    RowLayout {
+        Layout.fillWidth: true
+        MTextField {
+            id: gameLauncherPathField
+            Layout.fillWidth: true
+            placeholderText: qsTr("Automatic")
+            Component.onCompleted: text = launcherSettings.gameLauncherPath
+            onEditingFinished: launcherSettings.gameLauncherPath = text
+        }
+        MButton {
+            Layout.maximumHeight: gameLauncherPathField.height
+            text: qsTr("Browse")
+            onClicked: gameLauncherDialog.open()
+        }
+    }
+
+    Platform.FileDialog {
+        id: gameLauncherDialog
+        title: qsTr("Select the game launcher")
+        nameFilters: [qsTr("Executable (*.exe)"), qsTr("All files (*)")]
+        onAccepted: {
+            var path = gameLauncherDialog.file.toString().replace(/^file:\/\/\//, "")
+            gameLauncherPathField.text = path
+            launcherSettings.gameLauncherPath = path
+        }
     }
 
     MCheckBox {

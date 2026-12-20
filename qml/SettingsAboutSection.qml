@@ -13,7 +13,7 @@ ColumnLayout {
         Layout.preferredHeight: 80
         Layout.preferredWidth: 80
         Layout.alignment: Qt.AlignHCenter
-        source: "qrc:/Resources/mcpelauncher-icon.svg"
+        source: "qrc:/Resources/windows-logo.png"
     }
 
     Text {

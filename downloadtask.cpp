@@ -1,5 +1,6 @@
 #include "downloadtask.h"
 #include <QStandardPaths>
+#include "launcherpaths.h"
 #include <QDir>
 #ifdef GOOGLEPLAYDOWNLOADER_USEQT
 #include <QNetworkAccessManager>
@@ -201,7 +202,7 @@ void DownloadTask::downloadFile(DownloadData const&dd, std::function<void()> suc
         std::thread(success).detach();
         return;
     }
-    auto apksdir = QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)).filePath("mcpelauncher/downloads");
+    auto apksdir = QDir(LauncherPaths::dataRoot()).filePath("downloads");
     QDir().mkpath(apksdir);
     auto file = std::make_shared<QTemporaryFile>(QDir(apksdir).filePath(/*m_keepDownload ? (m_packageName.toStdString() + "-" + componentName + "-XXXXXX.apk").data() :*/ ("temp-XXXXXX." + getSuffix(getLastUrlPart(apkUrl))).c_str()));
     if(m_keepDownload) {

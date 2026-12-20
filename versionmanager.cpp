@@ -2,6 +2,7 @@
 
 #include <QTextStream>
 #include <QStandardPaths>
+#include "launcherpaths.h"
 #include <QDir>
 #include <QSettings>
 
@@ -10,7 +11,7 @@
 #endif
 
 VersionManager::VersionManager() : m_versionList(m_versions), m_archival(LAUNCHER_VERSIONDB_URL) {
-    baseDir = QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)).filePath("mcpelauncher/versions");
+    baseDir = QDir(LauncherPaths::dataRoot()).filePath("versions");
     QDir().mkpath(baseDir);
     loadVersions();
 }

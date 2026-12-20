@@ -46,6 +46,7 @@
         <file>qml/Components/ModsGrid.qml</file>
         <file>Resources/mcpelauncher-logo.svg</file>
         <file>Resources/mcpelauncher-icon.svg</file>
+        <file>Resources/windows-logo.png</file>
         <file>Resources/green-button.png</file>
         <file>Resources/artwork0.png</file>
         <file>Resources/check.png</file>

@@ -5,6 +5,7 @@
 #include <QSettings>
 #include <QDir>
 #include <QStandardPaths>
+#include "launcherpaths.h"
 #include <QUrl>
 #include <QClipboard>
 #include <QApplication>
@@ -28,6 +29,7 @@ class LauncherSettings : public QObject {
     Q_PROPERTY(bool showNotifications READ showNotifications WRITE setShowNotifications NOTIFY settingsChanged)
     Q_PROPERTY(QString clipboard READ clipboard WRITE setClipboard NOTIFY clipboardChanged)
     Q_PROPERTY(bool chromeOSMode READ chromeOSMode WRITE setChromeOSMode NOTIFY settingsChanged)
+    Q_PROPERTY(QString gameLauncherPath READ gameLauncherPath WRITE setGameLauncherPath NOTIFY settingsChanged)
     Q_PROPERTY(bool keepApks READ keepApks WRITE setKeepApks NOTIFY settingsChanged)
     Q_PROPERTY(bool trialMode READ trialMode WRITE setTrialMode NOTIFY settingsChanged)
 
@@ -76,7 +78,7 @@ public:
     void setShowNotifications(bool value) { settings.setValue("showNotifications", value); emit settingsChanged(); }
 
     QUrl gameDataDir() {
-        return QUrl::fromLocalFile(QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)).filePath("mcpelauncher"));
+        return QUrl::fromLocalFile(LauncherPaths::dataRoot());
     }
 
     QString versionsFeedBaseUrl() const {
@@ -101,6 +103,9 @@ public:
 
     bool chromeOSMode() const { return settings.value("chromeOSMode", false).toBool(); }
     void setChromeOSMode(bool value) { settings.setValue("chromeOSMode", value); emit settingsChanged(); }
+
+    QString gameLauncherPath() const { return settings.value("gameLauncherPath", "").toString(); }
+    void setGameLauncherPath(QString value) { settings.setValue("gameLauncherPath", value.trimmed()); emit settingsChanged(); }
 
     bool keepApks() const { return settings.value("keepApks", false).toBool(); }
     void setKeepApks(bool value) { settings.setValue("keepApks", value); emit settingsChanged(); }

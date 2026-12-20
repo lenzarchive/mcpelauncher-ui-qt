@@ -42,8 +42,11 @@ std::size_t AndroidAbiComparer::operator()(const std::string &a) const {
 
 #ifndef __APPLE__
 bool Supports32Bit() {
-    // ToDo really check it
+#ifdef _WIN32
+    return false;
+#else
     return true;
+#endif
 }
 #endif
 
@@ -116,7 +119,8 @@ std::map<std::string, SupportReport, AndroidAbiComparer> SupportedAndroidAbis::g
             error << "SSSE3<br/>";
         }
         x86.compatible = false;
-        x86.details = error.str();
+        if (!error.str().empty())
+            x86.details = error.str();
     }
     abis["armeabi-v7a"] = { .compatible = false, .launchername = "mcpelauncher-client-armeabi-v7a", .details = QObject::tr("Not an armv7 System").toStdString() };
     abis["arm64-v8a"] = { .compatible = ProcessIsTranslated() /* Should work on arm64 macbook, while using rosetta */, .launchername = "mcpelauncher-client-arm64-v8a", .details = QObject::tr("Not an aarch64 System").toStdString() };

@@ -1,6 +1,7 @@
 #include "gamelauncher.h"
 #include "profilemanager.h"
 #include "EnvPathUtil.h"
+#include "launcherpaths.h"
 #include <QFile>
 #include <QDir>
 #include "supportedandroidabis.h"
@@ -12,6 +13,10 @@ GameLauncher::GameLauncher(QObject *parent) : QObject(parent) {
 
 std::string GameLauncher::findLauncher(std::string name) {
     std::string path;
+
+    auto custom = LauncherPaths::gameLauncher(QString::fromStdString(name));
+    if (!custom.isEmpty())
+        return custom.toStdString();
 
 #ifdef GAME_LAUNCHER_PATH
     if (EnvPathUtil::findInPath(name, path, GAME_LAUNCHER_PATH, EnvPathUtil::getAppDir().c_str()))
@@ -64,6 +69,9 @@ void GameLauncher::start(bool disableGameLog, QString arch, bool hasVerifiedLice
         if (m_profile->dataDirCustom) {
             args.append("-dd");
             args.append(m_profile->dataDir);
+        } else if (!LauncherPaths::home().isEmpty()) {
+            args.append("-dd");
+            args.append(LauncherPaths::home());
         }
         if (m_profile->windowCustomSize) {
             args.append("-ww");
@@ -231,7 +239,11 @@ void GameLauncher::start(bool disableGameLog, QString arch, bool hasVerifiedLice
                 logAppendFilter(QString::fromStdString(getCommandLine(executable)) + "\n");
                 return;
             } else {
+#ifdef _WIN32
+                errormsg << tr("Could not find the game launcher '%2.exe' for Minecraft (%1)\nPlace it next to the launcher or in a 'client' folder, or set its path in Settings > General\n").arg(QString::fromStdString(abi.first)).arg(QString::fromStdString(abi.second.launchername)).toStdString();
+#else
                 errormsg << tr("Could not find the gamelauncher for Minecraft (%1)\nPlease add the launcher '%2' to your 'PATH' (environmentvariable) and restart the launcher\n").arg(QString::fromStdString(abi.first)).arg(QString::fromStdString(abi.second.launchername)).toStdString();
+#endif
             }
         }
     }

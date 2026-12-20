@@ -20,8 +20,8 @@
         <name>BaseScreen</name>
         <message>
             <location filename="qml/BaseScreen.qml" line="19" />
-            <source>Unofficial *nix launcher for Minecraft</source>
-            <translation>Unofficial *nix launcher for Minecraft</translation>
+            <source>Unofficial Windows launcher for Minecraft</source>
+            <translation>Unofficial Windows launcher for Minecraft</translation>
         </message>
     <message>
             <location filename="qml/BaseScreen.qml" line="20" />
