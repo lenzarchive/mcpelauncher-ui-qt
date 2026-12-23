@@ -32,7 +32,7 @@ T.ComboBox {
     delegate: ItemDelegate {
         width: parent ? parent.width : contentWidth
         contentItem: Text {
-            text: control.textRole ? (Array.isArray(control.model) ? modelData[control.textRole] : model[control.textRole]) : modelData
+            text: control.textRole ? (model[control.textRole] ?? modelData[control.textRole]) : modelData
             color: "#fff"
             font.pointSize: 10
             elide: Text.ElideRight
