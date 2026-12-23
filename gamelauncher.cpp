@@ -4,6 +4,7 @@
 #include "launcherpaths.h"
 #include <QFile>
 #include <QDir>
+#include <QSettings>
 #include "supportedandroidabis.h"
 #include <sstream>
 #include <modmanager.h>
@@ -54,6 +55,16 @@ void GameLauncher::start(bool disableGameLog, QString arch, bool hasVerifiedLice
     QStringList args;
     QStringList cargs;
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+    QSettings settings;
+    for (const char *name : {"CLIENT_RAW_INPUT", "CLIENT_FORCED_INPUT_MODE", "CLIENT_INPUT_SWITCH_DELAY", "PATCH_FMOD",
+                             "DISABLE_TELEMETRY", "TRACE_COMPAT", "TRACE_PAIRIP", "LINKER_VERBOSITY"}) {
+        bool ok = false;
+        QString key = QString("MCPELAUNCHER_") + name;
+        QString value = settings.value("env/" + key).toString();
+        value.toUInt(&ok);
+        if (ok)
+            env.insert(key, value);
+    }
     if (m_gameDir.length() > 0) {
         args.append("-dg");
         args.append(m_gameDir);

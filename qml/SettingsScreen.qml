@@ -27,6 +27,9 @@ ColumnLayout {
                 text: qsTr("Versions")
             }
             MTabButton {
+                text: qsTr("Advanced")
+            }
+            MTabButton {
                 text: qsTr("Dev")
                 visible: !(DISABLE_DEV_MODE)
                 width: !(DISABLE_DEV_MODE) ? implicitWidth : 0
@@ -53,6 +56,9 @@ ColumnLayout {
         }
         CenteredScrollView {
             content: SettingsVersionsSection {}
+        }
+        CenteredScrollView {
+            content: SettingsAdvancedSection {}
         }
         CenteredScrollView {
             content: SettingsDevSection {}

@@ -104,6 +104,9 @@ public:
     bool chromeOSMode() const { return settings.value("chromeOSMode", false).toBool(); }
     void setChromeOSMode(bool value) { settings.setValue("chromeOSMode", value); emit settingsChanged(); }
 
+    Q_INVOKABLE QString envValue(const QString &name) const { return settings.value("env/" + name).toString(); }
+    Q_INVOKABLE void setEnvValue(const QString &name, const QString &value) { if (value.isEmpty()) settings.remove("env/" + name); else settings.setValue("env/" + name, value); }
+
     QString gameLauncherPath() const { return settings.value("gameLauncherPath", "").toString(); }
     void setGameLauncherPath(QString value) { settings.setValue("gameLauncherPath", value.trimmed()); emit settingsChanged(); }
 
